@@ -55,8 +55,71 @@ echo ${Unix[@]:3:2}
 #index always starts with zero.
 
 #7. Extraction with offset and length, for a particular element of an array
+# To extract only first four elements from an array element
 
 echo ${Unix[2]:0:4}
 
+#8. Search and Replace in an array elements
 
+echo ${Unix[@]/Ubuntu/SCO Unix}
+
+#9. Add an element to an existing Bash Array
+
+Unix=('Debian' 'Red hat' 'Ubuntu' 'Suse' 'Fedora' 'UTS' 'OpenLinux');
+Unix=("${Unix[@]}" "AIX" "HP-UX")
+echo ${Unix[7]}
+
+
+#10. Remove an Element from an Array
+
+Unix=('Debian' 'Red hat' 'Ubuntu' 'Suse' 'Fedora' 'UTS' 'OpenLinux');
+posicion=3
+
+echo ${Unix[@]:0:$posicion}
+echo ${Unix[@]:$posicion+1}
+
+
+Unix=(${Unix[@]:0:$posicion} ${Unix[@]:posicion+1})
+echo ${Unix[@]}
+
+#11. Remove Bash Array Elements using Patterns
+
+echo "Nuevo arreglo"
+declare -a Unix=('Debian' 'Red hat' 'Ubuntu' 'Suse' 'Fedora');
+echo ${Unix[@]}
+declare -a patter=( ${Unix[@]/Red*/} )
+echo "Eliminamos el patrón que comienza por Red*"
+
+echo ${patter[@]}
+
+
+#12. Copying an Array
+
+
+Unix=('Debian' 'Red hat' 'Ubuntu' 'Suse' 'Fedora' 'UTS' 'OpenLinux');
+Linux=("${Unix[@]}")
+echo ${Linux[@]}
+
+
+
+#13. Concatenation of two Bash Arrays
+
+Unix=('Debian' 'Red hat' 'Ubuntu' 'Suse' 'Fedora' 'UTS' 'OpenLinux');
+Shell=('bash' 'csh' 'jsh' 'rsh' 'ksh' 'rc' 'tcsh');
+
+UnixShell=("${Unix[@]}" "${Shell[@]}")
+echo ${UnixShell[@]}
+echo ${#UnixShell[@]}
+
+#14. Deleting an Entire Array
+
+Unix=('Debian' 'Red hat' 'Ubuntu' 'Suse' 'Fedora' 'UTS' 'OpenLinux');
+Shell=('bash' 'csh' 'jsh' 'rsh' 'ksh' 'rc' 'tcsh');
+
+UnixShell=("${Unix[@]}" "${Shell[@]}")
+unset UnixShell
+echo ${#UnixShell[@]}
+
+
+#15. Load Content of a File into an Array
 
